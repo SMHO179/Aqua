@@ -1,4 +1,4 @@
-# Build from Source
+# <img src="../assets/icons/build.svg" width="32" alt=""> Build from Source
 
 This guide describes the Aqua 0.6.1 source bundle.
 
