@@ -116,7 +116,7 @@ Aqua is not a universal package manager. It does not currently support these pac
 | Alpine Linux | <img src="https://cdn.simpleicons.org/alpinelinux/0D597F" width="26" alt="Alpine Linux"> | apk | Not supported |
 | NixOS | <img src="https://cdn.simpleicons.org/nixos/5277C3" width="26" alt="NixOS"> | Nix | Not supported |
 | openSUSE | <img src="https://cdn.simpleicons.org/opensuse/73BA25" width="26" alt="openSUSE"> | Zypper / RPM | Not supported |
-| Windows | <img src="https://cdn.simpleicons.org/windows/0078D4" width="26" alt="Windows"> | Windows package tools | Not supported |
+| Windows | <img src="assets/icons/windows.svg" width="26" alt="Windows"> | Windows package tools | Not supported |
 | macOS | <img src="https://cdn.simpleicons.org/apple/777777" width="26" alt="Apple"> | Homebrew / other tools | Not supported |
 | FreeBSD | <img src="https://cdn.simpleicons.org/freebsd/AB2B28" width="26" alt="FreeBSD"> | pkg | Not supported |
 
