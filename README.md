@@ -405,7 +405,7 @@ The detached OpenPGP signature authenticates the checksum manifest; the manifest
 
 ## <img src="assets/icons/community.svg" width="28" height="28" alt=""> Contributing
 
-Bug reports, documentation fixes, compatibility testing, and focused code contributions are welcome.
+Bug reports, documentation fixes, and compatibility testing are welcome. See <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> for the current source-code contribution workflow.
 
 - Read <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> before opening a pull request.
 - Review <a href="CHANGELOG.md">CHANGELOG.md</a> for release history.
