@@ -37,19 +37,6 @@ Aqua works with the package manager already installed on the system. It keeps na
 
 > **The principle:** make everyday package management easier to understand without hiding the native tools or the changes they are about to make.
 
-### At a glance
-
-| | |
-|---|---|
-| **Project** | Aqua Package Manager |
-| **Maintainer** | IrahaX |
-| **Primary distribution** | Percent Linux (default target) |
-| **Package ecosystem** | APT and dpkg |
-| **Implementation** | Go |
-| **Current release** | 0.6.1 |
-| **Published binary** | Debian package for amd64 |
-| **License** | MIT |
-
 ## <img src="assets/icons/install.svg" width="28" height="28" alt=""> Install Aqua
 
 The fastest way to try Aqua is to install the Debian package from the official GitHub release. The current 0.6.1 binary is built for **amd64 (x86-64)** and is intended for systems that use APT and dpkg.
@@ -132,6 +119,19 @@ This removes Aqua. It does not remove APT, dpkg, or other packages from the oper
 <img src="assets/icons/percent-linux.svg" width="28" height="28" alt="Percent Linux logo">
 
 **Percent Linux (default)** is Aqua's primary first-party target. The Percent Linux distribution itself does not yet have a published installable release, so installation and compatibility on its final image remain pending validation. The Aqua 0.6.1 package can be installed on a future amd64 Percent Linux build once it provides the required APT and dpkg environment.
+
+### At a glance
+
+| | |
+|---|---|
+| **Project** | Aqua Package Manager |
+| **Maintainer** | IrahaX |
+| **Primary distribution** | Percent Linux (default target) |
+| **Package ecosystem** | APT and dpkg |
+| **Implementation** | Go |
+| **Current release** | 0.6.1 |
+| **Published binary** | Debian package for amd64 |
+| **License** | MIT |
 
 ## <img src="assets/icons/platform.svg" width="28" height="28" alt=""> Supported systems
 
