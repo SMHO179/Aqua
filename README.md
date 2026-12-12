@@ -14,8 +14,9 @@
 <p align="center">
   <a href="https://github.com/irahax/Aqua/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/irahax/Aqua?display_name=tag&style=flat-square&color=2563eb"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/irahax/Aqua?style=flat-square&color=15803d"></a>
-  <img alt="APT and dpkg" src="https://img.shields.io/badge/BUILT_FOR-APT%20%2B%20DPKG-2563eb?style=flat-square&logo=debian&logoColor=white">
-  <a href="docs/README.md"><img alt="Aqua Wiki" src="https://img.shields.io/badge/DOCUMENTATION-AQUA_WIKI-0f766e?style=flat-square&logo=gitbook&logoColor=white"></a>
+</p>
+<p align="center">
+  <strong>Go</strong> · <strong>APT + dpkg</strong> · <strong>MIT License</strong>
 </p>
 
 <p align="center">
