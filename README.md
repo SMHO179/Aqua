@@ -289,12 +289,14 @@ aqua demo
 
 | Theme | Visual direction |
 |---|---|
-| <span style="color:#2563eb">Ocean</span> | Percent Linux blues, cyan, and ice |
-| <span style="color:#db2777">Sakura</span> | Soft pink, rose, and lavender |
-| <span style="color:#ea580c">Sunset</span> | Warm orange, coral, and gold |
-| <span style="color:#15803d">Forest</span> | Emerald, mint, and green |
-| <span style="color:#8b5cf6">Lavender</span> | Violet, periwinkle, and lilac |
-| Mono | Clean grayscale with a small accent |
+| Theme | Palette |
+|---|---|
+| <img src="assets/icons/theme-ocean.svg" width="24" alt="Ocean theme"> **Ocean** | Percent Linux blues, cyan, and ice |
+| <img src="assets/icons/theme-sakura.svg" width="24" alt="Sakura theme"> **Sakura** | Soft pink, rose, and lavender |
+| <img src="assets/icons/theme-sunset.svg" width="24" alt="Sunset theme"> **Sunset** | Warm orange, coral, and gold |
+| <img src="assets/icons/theme-forest.svg" width="24" alt="Forest theme"> **Forest** | Emerald, mint, and green |
+| <img src="assets/icons/theme-lavender.svg" width="24" alt="Lavender theme"> **Lavender** | Violet, periwinkle, and lilac |
+| <img src="assets/icons/theme-mono.svg" width="24" alt="Mono theme"> **Mono** | Clean grayscale with a small accent |
 
 Change your theme as a regular user, without sudo:
 
