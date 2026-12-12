@@ -1,4 +1,4 @@
-# Architecture
+# <img src="../assets/icons/info.svg" width="28" alt=""> Architecture
 
 Aqua 0.6.1 is a Go command-line application that presents a terminal interface over the package tools supplied by the host distribution.
 
