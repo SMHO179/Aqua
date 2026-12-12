@@ -1,4 +1,4 @@
-# Aqua Security Model
+# <img src="../assets/icons/shield.svg" width="32" alt=""> Aqua Security Model
 
 Aqua is a frontend for the host system's APT and dpkg tools. It does not replace the distribution's package trust model.
 
