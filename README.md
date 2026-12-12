@@ -24,6 +24,7 @@
   <a href="#install-aqua">Install</a> ·
   <a href="#supported-systems">Platforms</a> ·
   <a href="#command-center">Commands</a> ·
+  <a href="#configuration">Configuration</a> ·
   <a href="docs/README.md">Wiki</a> ·
   <a href="#security-and-trust">Security</a>
 </p>
