@@ -151,7 +151,6 @@ If your system is not amd64, follow the <a href="docs/BUILDING.md">Build from So
 | **Implementation** | Go |
 | **Current release** | 0.6.1 |
 | **Published binary** | Debian package for amd64 |
-| **License** | MIT |
 
 ## <img src="assets/icons/package.svg" width="28" height="28" alt=""> What Aqua can do
 
