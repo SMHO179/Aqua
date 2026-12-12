@@ -27,7 +27,7 @@ If the result is not <code>amd64</code>, do not install the published 0.6.1 DEB.
 
 ## 1. Percent Linux (default)
 
-<img src="../assets/icons/percent-linux.svg" width="40" alt="Percent Linux">
+<img src="../assets/percent-linux.webp" width="40" alt="Percent Linux">
 
 **Percent Linux is Aqua's primary first-party target.** The Percent Linux distribution does not yet have a published installable release, so the steps below describe the intended installation path for an amd64 Percent Linux build that provides APT and dpkg. They must be validated on the first installable Percent Linux image before this platform is marked tested.
 

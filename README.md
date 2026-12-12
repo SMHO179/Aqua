@@ -18,7 +18,6 @@
 <p align="center">
   <img alt="Written in Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
   <img alt="APT and dpkg" src="https://img.shields.io/badge/APT%20%2B%20dpkg-2563eb?style=flat-square&logo=debian&logoColor=white">
-  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-15803d?style=flat-square">
 </p>
 
 <p align="center">
@@ -96,7 +95,7 @@ Aqua 0.6.1 targets Linux distributions that provide **APT and dpkg**. Compatibil
 
 | Distribution | Logo | Compatibility status |
 |---|:---:|---|
-| **Percent Linux (default)** | <img src="assets/icons/percent-linux.svg" width="28" alt="Percent Linux"> | Primary target; final distribution validation pending |
+| **Percent Linux (default)** | <img src="assets/percent-linux.webp" width="28" alt="Percent Linux"> | Primary target; final distribution validation pending |
 | **Debian 13** | <img src="https://cdn.simpleicons.org/debian/CE0058" width="28" alt="Debian"> | Development environment validated on amd64 |
 | Ubuntu | <img src="https://cdn.simpleicons.org/ubuntu/E95420" width="28" alt="Ubuntu"> | Expected compatible; not every release tested |
 | Linux Mint | <img src="https://cdn.simpleicons.org/linuxmint/86BE43" width="28" alt="Linux Mint"> | Expected compatible when APT and dpkg are available |
@@ -255,8 +254,6 @@ aqua ascii
 aqua demo
 ~~~
 
-| Theme | Visual direction |
-|---|---|
 | Theme | Palette |
 |---|---|
 | <img src="assets/icons/theme-ocean.svg" width="24" alt="Ocean theme"> **Ocean** | Percent Linux blues, cyan, and ice |
@@ -327,9 +324,12 @@ Aqua reads APT source files but does not edit them. Read <a href="docs/CONFIGURA
 
 ## <img src="assets/icons/build.svg" width="28" height="28" alt=""> Build and test
 
-Aqua is written in Go and its module currently has no third-party Go module dependencies. The build environment still needs the Go toolchain and Debian packaging tools.
+The Aqua 0.6.1 Go source and Debian packaging scripts are included in the **clean-source ZIP** attached to the release. The current `main` branch contains the documentation, branding assets, and release metadata; it does not yet contain the Go source tree. Download and extract the source archive before running these commands.
 
 ~~~sh
+unzip aqua-pm-0.6.1-clean-source.zip
+cd aqua-pm-0.6.1
+
 sudo apt install golang-go build-essential dpkg-dev
 
 go test ./...
@@ -339,7 +339,7 @@ go vet ./...
 ./package-deb.sh
 ~~~
 
-The package script runs tests and vet before compiling and staging a Debian package for the host's dpkg architecture. Read <a href="docs/BUILDING.md">Build from Source</a> before attempting another architecture.
+The package script runs tests and vet before compiling and staging a Debian package for the build host's dpkg architecture. Read <a href="docs/BUILDING.md">Build from Source</a> before attempting another architecture.
 
 ## <img src="assets/icons/info.svg" width="28" height="28" alt=""> How Aqua works
 

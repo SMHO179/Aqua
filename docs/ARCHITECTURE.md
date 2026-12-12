@@ -63,6 +63,8 @@ These safeguards make actions more reviewable, but do not make APT package insta
 
 ## Source layout
 
+The file map below describes the Go source included in the 0.6.1 clean-source release archive. Those source files and build scripts are not currently present in the repository's `main` branch.
+
 | File | Responsibility |
 |---|---|
 | `main.go` | CLI dispatch, command help, package operations, diagnostics, terminal UI |

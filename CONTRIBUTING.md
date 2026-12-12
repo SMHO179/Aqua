@@ -2,6 +2,8 @@
 
 Thanks for your interest in contributing.
 
+For Aqua 0.6.1, the Go source and build scripts are shipped in the clean-source ZIP attached to the release. The current `main` branch contains documentation, branding assets, and release metadata, but not the Go source tree. Documentation and compatibility-test contributions can target this repository directly. Before preparing a source-code pull request, open an issue so the source tree can be brought into the repository in a coordinated way.
+
 ## Before submitting changes
 
 1. Check existing issues and discussions for related work.

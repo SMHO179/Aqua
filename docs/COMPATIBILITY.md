@@ -8,7 +8,7 @@ Aqua 0.6.1 is designed for Linux distributions that provide **APT and dpkg**. It
 
 | Distribution | Logo | Relationship to Aqua | 0.6.1 status |
 |---|:---:|---|---|
-| **Percent Linux (default)** | <img src="../assets/icons/percent-linux.svg" width="30" alt="Percent Linux"> | Primary, first-party target | Target distribution; validation on a published Percent Linux build is pending |
+| **Percent Linux (default)** | <img src="../assets/percent-linux.webp" width="30" alt="Percent Linux"> | Primary, first-party target | Target distribution; validation on a published Percent Linux build is pending |
 | **Debian 13 amd64** | <img src="https://cdn.simpleicons.org/debian/CE0058" width="30" alt="Debian"> | Upstream base used in development | Development environment validated |
 | Ubuntu | <img src="https://cdn.simpleicons.org/ubuntu/E95420" width="30" alt="Ubuntu"> | Debian-derived; APT and dpkg | Expected compatible; not every release has been tested |
 | Linux Mint | <img src="https://cdn.simpleicons.org/linuxmint/86BE43" width="30" alt="Linux Mint"> | Ubuntu- or Debian-based editions | Expected compatible when APT and dpkg are available |
