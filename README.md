@@ -75,37 +75,6 @@ aqua theme set ocean
 
 Run theme commands as your normal user. Do not use sudo for personal theme settings.
 
-### Verify the release before installation
-
-For a stronger supply-chain check, download these files from the <a href="https://github.com/irahax/Aqua/releases/tag/v0.6.1">official release</a>:
-
-- <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-pm_0.6.1_amd64.deb">aqua-pm_0.6.1_amd64.deb</a>
-- <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS">SHA256SUMS</a>
-- <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS-1.asc">SHA256SUMS-1.asc</a>
-- <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-public-key.asc">aqua-public-key.asc</a>
-
-First inspect the public key:
-
-~~~sh
-gpg --show-keys --with-fingerprint aqua-public-key.asc
-~~~
-
-The maintainer's published primary fingerprint is:
-
-~~~text
-BC27 C340 2488 7987 53B9 CB7E 3F8A BD67 B359 D374
-~~~
-
-Confirm the full fingerprint through a trusted channel independent of the download. Then verify the signed manifest and downloaded files:
-
-~~~sh
-gpg --import aqua-public-key.asc
-gpg --verify SHA256SUMS-1.asc SHA256SUMS
-sha256sum --check SHA256SUMS
-~~~
-
-The detached OpenPGP signature authenticates the checksum manifest; the manifest checks the downloaded release artifacts. The current GitHub asset name for the signature is **SHA256SUMS-1.asc**. Never share, upload, or publish a private GPG key.
-
 ### Remove Aqua
 
 Use the native package manager:
@@ -116,24 +85,6 @@ sudo apt remove aqua-pm
 
 This removes Aqua. It does not remove APT, dpkg, or other packages from the operating system.
 
-### Percent Linux installation note
-
-<img src="assets/icons/percent-linux.svg" width="28" height="28" alt="Percent Linux logo">
-
-**Percent Linux (default)** is Aqua's primary first-party target. The Percent Linux distribution itself does not yet have a published installable release, so installation and compatibility on its final image remain pending validation. The Aqua 0.6.1 package can be installed on a future amd64 Percent Linux build once it provides the required APT and dpkg environment.
-
-### At a glance
-
-| | |
-|---|---|
-| **Project** | Aqua Package Manager |
-| **Maintainer** | IrahaX |
-| **Primary distribution** | Percent Linux (default target) |
-| **Package ecosystem** | APT and dpkg |
-| **Implementation** | Go |
-| **Current release** | 0.6.1 |
-| **Published binary** | Debian package for amd64 |
-| **License** | MIT |
 
 ## <img src="assets/icons/platform.svg" width="28" height="28" alt=""> Supported systems
 
@@ -187,6 +138,19 @@ dpkg --print-architecture
 ~~~
 
 If your system is not amd64, follow the <a href="docs/BUILDING.md">Build from Source guide</a> and test the resulting package on the target device.
+
+### At a glance
+
+| | |
+|---|---|
+| **Project** | Aqua Package Manager |
+| **Maintainer** | IrahaX |
+| **Primary distribution** | Percent Linux (default target) |
+| **Package ecosystem** | APT and dpkg |
+| **Implementation** | Go |
+| **Current release** | 0.6.1 |
+| **Published binary** | Debian package for amd64 |
+| **License** | MIT |
 
 ## <img src="assets/icons/package.svg" width="28" height="28" alt=""> What Aqua can do
 
@@ -404,6 +368,38 @@ Aqua provides the interface and selected diagnostics. APT remains responsible fo
 | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS">SHA256SUMS</a> | Checksum manifest |
 | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS-1.asc">SHA256SUMS-1.asc</a> | Detached OpenPGP signature |
 | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-public-key.asc">aqua-public-key.asc</a> | Maintainer's public key |
+
+### Verify release integrity
+
+For a stronger supply-chain check, download these files from the <a href="https://github.com/irahax/Aqua/releases/tag/v0.6.1">official release</a>:
+
+- <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-pm_0.6.1_amd64.deb">aqua-pm_0.6.1_amd64.deb</a>
+- <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS">SHA256SUMS</a>
+- <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS-1.asc">SHA256SUMS-1.asc</a>
+- <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-public-key.asc">aqua-public-key.asc</a>
+
+First inspect the public key:
+
+~~~sh
+gpg --show-keys --with-fingerprint aqua-public-key.asc
+~~~
+
+The maintainer's published primary fingerprint is:
+
+~~~text
+BC27 C340 2488 7987 53B9 CB7E 3F8A BD67 B359 D374
+~~~
+
+Confirm the full fingerprint through a trusted channel independent of the download. Then verify the signed manifest and downloaded files:
+
+~~~sh
+gpg --import aqua-public-key.asc
+gpg --verify SHA256SUMS-1.asc SHA256SUMS
+sha256sum --check SHA256SUMS
+~~~
+
+The detached OpenPGP signature authenticates the checksum manifest; the manifest checks the downloaded release artifacts. The current GitHub asset name for the signature is **SHA256SUMS-1.asc**. Never share, upload, or publish a private GPG key.
+
 
 ## <img src="assets/icons/community.svg" width="28" height="28" alt=""> Contributing
 
