@@ -1,4 +1,4 @@
-# Practical Workflows
+# <img src="../assets/icons/package.svg" width="28" alt=""> Practical Workflows
 
 This guide gives repeatable ways to use Aqua 0.6.1 for common package-management tasks. Review each proposed system change before confirming it.
 
