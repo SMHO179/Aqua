@@ -15,7 +15,7 @@ The published DEB is **not** an ARM package. On an ARM device, follow [Build fro
 
 ## 2. Percent Linux (default)
 
-Percent Linux is Aqua's primary target distribution.
+Percent Linux is Aqua's primary target distribution. As Percent Linux does not yet have a published installable release, these are the intended installation steps for a Percent Linux build that provides APT and dpkg on amd64. Validate them against the first Percent Linux image before declaring the platform tested.
 
 1. Download the amd64 package from the [Aqua 0.6.1 release](https://github.com/irahax/Aqua/releases/tag/v0.6.1).
 2. Open a terminal in the download directory.
