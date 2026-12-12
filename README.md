@@ -100,11 +100,11 @@ The current GitHub asset name for the detached signature is SHA256SUMS-1.asc. Th
 
 ## 🖥️ Supported systems
 
-Aqua targets Linux distributions that provide **APT and dpkg**. Percent Linux is the default, first-party target.
+Aqua targets Linux distributions that provide **APT and dpkg**. **Percent Linux (default)** is the primary first-party target. Since Percent Linux does not yet have a published installable release, validation on the finished distribution is still pending.
 
 | System | Position | 0.6.1 compatibility note |
 |---|---|---|
-| **Percent Linux** | **Default / primary target** | First-party target |
+| **Percent Linux (default)** | **Primary / first-party target** | Intended target; validation on a released Percent Linux build is pending |
 | Debian | Upstream base | Validated in the Debian 13 amd64 development environment |
 | Ubuntu | Debian-derived | Expected compatible; not every release has been tested |
 | Linux Mint | Ubuntu- or Debian-based editions | Expected compatible when APT and dpkg are available |
