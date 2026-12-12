@@ -46,13 +46,13 @@ Aqua works with the package manager already on your system. It keeps native Debi
 
 | Area | Capability |
 |---|---|
-| <img alt="Package tools" src="https://img.shields.io/badge/PACKAGES-2563EB?style=flat-square&logo=debian&logoColor=white"> | Install, remove, purge, download, search, inspect, hold, and unhold packages |
-| <img alt="System maintenance" src="https://img.shields.io/badge/MAINTENANCE-0F766E?style=flat-square&logo=linux&logoColor=white"> | Refresh indexes, upgrade packages, clean caches, and check dependencies |
-| <img alt="Diagnostics" src="https://img.shields.io/badge/DIAGNOSTICS-7C3AED?style=flat-square&logo=gnometerminal&logoColor=white"> | Inspect repositories, check package integrity, review selected APT trust settings, and run system checks |
-| <img alt="Themes" src="https://img.shields.io/badge/THEMES-DB2777?style=flat-square&logo=gnometerminal&logoColor=white"> | Six terminal themes and saved per-user preferences |
-| <img alt="Shell integration" src="https://img.shields.io/badge/SHELL-0891B2?style=flat-square&logo=gnubash&logoColor=white"> | Completion definitions for Bash, Zsh, and Fish |
-| <img alt="Documentation" src="https://img.shields.io/badge/DOCUMENTATION-475569?style=flat-square&logo=gitbook&logoColor=white"> | Command reference, installation guides, compatibility notes, troubleshooting, and build instructions |
-| <img alt="Native trust" src="https://img.shields.io/badge/APT_TRUST-15803D?style=flat-square&logo=debian&logoColor=white"> | Keeps APT repository authentication and dpkg package state |
+| <img alt="Package tools" src="https://img.shields.io/badge/PACKAGES-AVAILABLE-2563EB?style=flat-square&logo=debian&logoColor=white"> | Install, remove, purge, download, search, inspect, hold, and unhold packages |
+| <img alt="System maintenance" src="https://img.shields.io/badge/MAINTENANCE-TOOLS-0F766E?style=flat-square&logo=linux&logoColor=white"> | Refresh indexes, upgrade packages, clean caches, and check dependencies |
+| <img alt="Diagnostics" src="https://img.shields.io/badge/DIAGNOSTICS-READY-7C3AED?style=flat-square&logo=gnometerminal&logoColor=white"> | Inspect repositories, check package integrity, review selected APT trust settings, and run system checks |
+| <img alt="Themes" src="https://img.shields.io/badge/THEMES-6_VARIANTS-DB2777?style=flat-square&logo=gnometerminal&logoColor=white"> | Six terminal themes and saved per-user preferences |
+| <img alt="Shell integration" src="https://img.shields.io/badge/SHELL-BASH_ZSH_FISH-0891B2?style=flat-square&logo=gnubash&logoColor=white"> | Completion definitions for Bash, Zsh, and Fish |
+| <img alt="Documentation" src="https://img.shields.io/badge/DOCUMENTATION-WIKI-475569?style=flat-square&logo=gitbook&logoColor=white"> | Command reference, installation guides, compatibility notes, troubleshooting, and build instructions |
+| <img alt="Native trust" src="https://img.shields.io/badge/APT_TRUST-NATIVE-15803D?style=flat-square&logo=debian&logoColor=white"> | Keeps APT repository authentication and dpkg package state |
 
 ## <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/download.svg" width="19" height="19" alt=""> Quick start
 
@@ -111,12 +111,12 @@ Aqua targets Linux distributions that provide **APT and dpkg**. **Percent Linux 
 | Distribution | Recognition badge | Support status |
 |---|---|---|
 | **Percent Linux (default)** | <img alt="Percent Linux" src="https://img.shields.io/badge/PERCENT_LINUX-DEFAULT-1D4ED8?style=for-the-badge&logo=linux&logoColor=white"> | <img alt="Primary target; validation pending" src="https://img.shields.io/badge/PRIMARY_TARGET-VALIDATION_PENDING-2563EB?style=flat-square"> |
-| Debian | <img alt="Debian" src="https://img.shields.io/badge/DEBIAN-A1B2C3?style=for-the-badge&logo=debian&logoColor=white"> | <img alt="Debian 13 amd64 development environment validated" src="https://img.shields.io/badge/DEV_ENV-VALIDATED-15803D?style=flat-square"> |
-| Ubuntu | <img alt="Ubuntu" src="https://img.shields.io/badge/UBUNTU-E95420?style=for-the-badge&logo=ubuntu&logoColor=white"> | <img alt="Expected compatible; not every release tested" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_ALL_RELEASES_TESTED-D97706?style=flat-square"> |
-| Linux Mint | <img alt="Linux Mint" src="https://img.shields.io/badge/LINUX_MINT-86BE43?style=for-the-badge&logo=linuxmint&logoColor=white"> | <img alt="Expected compatible when APT and dpkg are available" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-APT%20%2B%20DPKG-D97706?style=flat-square"> |
-| Pop!_OS | <img alt="Pop!_OS" src="https://img.shields.io/badge/POP!_OS-48B9C7?style=for-the-badge&logo=popos&logoColor=white"> | <img alt="Expected compatible; not individually certified" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_CERTIFIED-D97706?style=flat-square"> |
-| Kali Linux | <img alt="Kali Linux" src="https://img.shields.io/badge/KALI_LINUX-268BEE?style=for-the-badge&logo=kalilinux&logoColor=white"> | <img alt="Expected compatible; not individually certified" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_CERTIFIED-D97706?style=flat-square"> |
-| Raspberry Pi OS | <img alt="Raspberry Pi OS" src="https://img.shields.io/badge/RASPBERRY_PI_OS-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white"> | <img alt="Build for device architecture; amd64 binary is not compatible" src="https://img.shields.io/badge/SOURCE_BUILD-DEVICE_ARCHITECTURE-64748B?style=flat-square"> |
+| Debian | <img alt="Debian" src="https://img.shields.io/badge/DEBIAN-LINUX-CE0058?style=for-the-badge&logo=debian&logoColor=white"> | <img alt="Debian 13 amd64 development environment validated" src="https://img.shields.io/badge/DEV_ENV-VALIDATED-15803D?style=flat-square"> |
+| Ubuntu | <img alt="Ubuntu" src="https://img.shields.io/badge/UBUNTU-LINUX-E95420?style=for-the-badge&logo=ubuntu&logoColor=white"> | <img alt="Expected compatible; not every release tested" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_ALL_RELEASES_TESTED-D97706?style=flat-square"> |
+| Linux Mint | <img alt="Linux Mint" src="https://img.shields.io/badge/LINUX_MINT-UBUNTU_BASED-86BE43?style=for-the-badge&logo=linuxmint&logoColor=white"> | <img alt="Expected compatible when APT and dpkg are available" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-APT%20%2B%20DPKG-D97706?style=flat-square"> |
+| Pop!_OS | <img alt="Pop!_OS" src="https://img.shields.io/badge/POP_OS-LINUX-48B9C7?style=for-the-badge&logo=popos&logoColor=white"> | <img alt="Expected compatible; not individually certified" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_CERTIFIED-D97706?style=flat-square"> |
+| Kali Linux | <img alt="Kali Linux" src="https://img.shields.io/badge/KALI-SECURITY_LINUX-268BEE?style=for-the-badge&logo=kalilinux&logoColor=white"> | <img alt="Expected compatible; not individually certified" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_CERTIFIED-D97706?style=flat-square"> |
+| Raspberry Pi OS | <img alt="Raspberry Pi OS" src="https://img.shields.io/badge/RASPBERRY_PI_OS-LINUX-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white"> | <img alt="Build for device architecture; amd64 binary is not compatible" src="https://img.shields.io/badge/SOURCE_BUILD-DEVICE_ARCHITECTURE-64748B?style=flat-square"> |
 
 **Compatibility note:** “Expected compatible” describes the package-management interfaces Aqua uses. It is not a claim that every distribution version, hardware model, repository configuration, or desktop environment has been tested. Run <code>aqua doctor</code> on the target system.
 
@@ -224,12 +224,12 @@ aqua demo
 
 | Theme badge | Style |
 |---|---|
-| <img alt="Ocean theme" src="https://img.shields.io/badge/OCEAN-2563EB?style=flat-square"> | Percent Linux blues, cyan, and ice — the default |
-| <img alt="Sakura theme" src="https://img.shields.io/badge/SAKURA-DB2777?style=flat-square"> | Soft pink, rose, and lavender |
-| <img alt="Sunset theme" src="https://img.shields.io/badge/SUNSET-EA580C?style=flat-square"> | Orange, coral, and gold |
-| <img alt="Forest theme" src="https://img.shields.io/badge/FOREST-15803D?style=flat-square"> | Emerald, mint, and green |
-| <img alt="Lavender theme" src="https://img.shields.io/badge/LAVENDER-8B5CF6?style=flat-square"> | Violet, periwinkle, and lilac |
-| <img alt="Mono theme" src="https://img.shields.io/badge/MONO-475569?style=flat-square"> | Grayscale with a small accent |
+| <img alt="Ocean theme" src="https://img.shields.io/badge/OCEAN-DEFAULT-2563EB?style=flat-square"> | Percent Linux blues, cyan, and ice — the default |
+| <img alt="Sakura theme" src="https://img.shields.io/badge/SAKURA-PINK-DB2777?style=flat-square"> | Soft pink, rose, and lavender |
+| <img alt="Sunset theme" src="https://img.shields.io/badge/SUNSET-WARM-ORANGE-EA580C?style=flat-square"> | Orange, coral, and gold |
+| <img alt="Forest theme" src="https://img.shields.io/badge/FOREST-EMERALD-15803D?style=flat-square"> | Emerald, mint, and green |
+| <img alt="Lavender theme" src="https://img.shields.io/badge/LAVENDER-VIOLET-8B5CF6?style=flat-square"> | Violet, periwinkle, and lilac |
+| <img alt="Mono theme" src="https://img.shields.io/badge/MONO-GRAYSCALE-475569?style=flat-square"> | Grayscale with a small accent |
 
 Set your theme as your regular user, without sudo:
 
@@ -251,14 +251,14 @@ The project documentation is maintained in this repository under <code>docs/</co
 
 | Documentation badge | Wiki page | Contents |
 |---|---|---|
-| <img alt="Wiki home" src="https://img.shields.io/badge/INDEX-0F766E?style=flat-square&logo=gitbook&logoColor=white"> | <a href="docs/README.md">Wiki home</a> | Documentation index and contribution guidance |
-| <img alt="Installation" src="https://img.shields.io/badge/INSTALL-2563EB?style=flat-square&logo=linux&logoColor=white"> | <a href="docs/INSTALLATION.md">Installation</a> | Percent Linux, Debian, Ubuntu, Mint, Pop!_OS, Kali, and Raspberry Pi OS |
-| <img alt="Compatibility" src="https://img.shields.io/badge/PLATFORMS-0F766E?style=flat-square&logo=debian&logoColor=white"> | <a href="docs/COMPATIBILITY.md">Compatibility</a> | Distribution matrix, unsupported systems, and architecture notes |
-| <img alt="Commands" src="https://img.shields.io/badge/CLI-7C3AED?style=flat-square&logo=gnometerminal&logoColor=white"> | <a href="docs/COMMANDS.md">Command reference</a> | Detailed command and subcommand guide |
-| <img alt="Troubleshooting" src="https://img.shields.io/badge/DEBUG-DC6B20?style=flat-square&logo=linux&logoColor=white"> | <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a> | Diagnostics, common errors, and recovery guidance |
-| <img alt="Build" src="https://img.shields.io/badge/BUILD-0891B2?style=flat-square&logo=go&logoColor=white"> | <a href="docs/BUILDING.md">Build from source</a> | Go setup, tests, local builds, and Debian packaging |
-| <img alt="Security" src="https://img.shields.io/badge/SECURITY-15803D?style=flat-square&logo=gnupg&logoColor=white"> | <a href="docs/SECURITY.md">Security model</a> | Trust model, verification, limitations, and responsible reporting |
-| <img alt="FAQ" src="https://img.shields.io/badge/FAQ-64748B?style=flat-square&logo=gitbook&logoColor=white"> | <a href="docs/FAQ.md">FAQ</a> | Common questions about Aqua |
+| <img alt="Wiki home" src="https://img.shields.io/badge/INDEX-WIKI-0F766E?style=flat-square&logo=gitbook&logoColor=white"> | <a href="docs/README.md">Wiki home</a> | Documentation index and contribution guidance |
+| <img alt="Installation" src="https://img.shields.io/badge/INSTALL-GUIDE-2563EB?style=flat-square&logo=linux&logoColor=white"> | <a href="docs/INSTALLATION.md">Installation</a> | Percent Linux, Debian, Ubuntu, Mint, Pop!_OS, Kali, and Raspberry Pi OS |
+| <img alt="Compatibility" src="https://img.shields.io/badge/PLATFORMS-MATRIX-0F766E?style=flat-square&logo=debian&logoColor=white"> | <a href="docs/COMPATIBILITY.md">Compatibility</a> | Distribution matrix, unsupported systems, and architecture notes |
+| <img alt="Commands" src="https://img.shields.io/badge/CLI-COMMANDS-7C3AED?style=flat-square&logo=gnometerminal&logoColor=white"> | <a href="docs/COMMANDS.md">Command reference</a> | Detailed command and subcommand guide |
+| <img alt="Troubleshooting" src="https://img.shields.io/badge/DEBUG-GUIDE-DC6B20?style=flat-square&logo=linux&logoColor=white"> | <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a> | Diagnostics, common errors, and recovery guidance |
+| <img alt="Build" src="https://img.shields.io/badge/BUILD-SOURCE-0891B2?style=flat-square&logo=go&logoColor=white"> | <a href="docs/BUILDING.md">Build from source</a> | Go setup, tests, local builds, and Debian packaging |
+| <img alt="Security" src="https://img.shields.io/badge/SECURITY-MODEL-15803D?style=flat-square&logo=gnupg&logoColor=white"> | <a href="docs/SECURITY.md">Security model</a> | Trust model, verification, limitations, and responsible reporting |
+| <img alt="FAQ" src="https://img.shields.io/badge/FAQ-HELP-64748B?style=flat-square&logo=gitbook&logoColor=white"> | <a href="docs/FAQ.md">FAQ</a> | Common questions about Aqua |
 
 ### Need help?
 
@@ -322,7 +322,7 @@ Aqua provides the interface and extra diagnostics. APT remains responsible for r
 |---|---|
 | <img alt="Debian package" src="https://img.shields.io/badge/DEB-AMD64-2563EB?style=flat-square&logo=debian&logoColor=white"> | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-pm_0.6.1_amd64.deb">Debian package</a> |
 | <img alt="Source archive" src="https://img.shields.io/badge/SOURCE-ZIP-475569?style=flat-square&logo=git&logoColor=white"> | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-pm-0.6.1-clean-source.zip">Clean source archive</a> |
-| <img alt="Checksums" src="https://img.shields.io/badge/SHA256-CHECKSUMS-0F766E?style=flat-square&logo=gnuprivacyguard&logoColor=white"> | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS">SHA256SUMS</a> |
+| <img alt="Checksums" src="https://img.shields.io/badge/SHA256-CHECKSUMS-0F766E?style=flat-square&logo=gnupg&logoColor=white"> | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS">SHA256SUMS</a> |
 | <img alt="OpenPGP signature" src="https://img.shields.io/badge/OPENPGP-SIGNATURE-15803D?style=flat-square&logo=gnupg&logoColor=white"> | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS-1.asc">Detached signature</a> |
 | <img alt="Public key" src="https://img.shields.io/badge/GPG-PUBLIC_KEY-64748B?style=flat-square&logo=gnupg&logoColor=white"> | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-public-key.asc">Maintainer public key</a> |
 
