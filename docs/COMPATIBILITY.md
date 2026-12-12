@@ -6,7 +6,7 @@ Aqua 0.6.1 is designed for Linux distributions that provide the APT package tool
 
 | Distribution | Relationship to Aqua | 0.6.1 status |
 |---|---|---|
-| **Percent Linux** | Primary / default target | Intended first-party target |
+| **Percent Linux (default)** | Primary / default target | Intended first-party target; validation on a published Percent Linux build is pending |
 | **Debian 13 amd64** | Upstream base used in development | Development environment validated |
 | Ubuntu | Debian-derived; APT + dpkg | Expected compatible; not individually certified |
 | Linux Mint | Ubuntu- or Debian-based editions | Expected compatible when APT + dpkg are available |
