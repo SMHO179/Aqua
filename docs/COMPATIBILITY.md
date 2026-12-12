@@ -1,18 +1,24 @@
 # Compatibility Matrix
 
+<p>
+  <img alt="APT and dpkg target" src="https://img.shields.io/badge/PACKAGE_SYSTEM-APT%20%2B%20DPKG-2563EB?style=for-the-badge&logo=debian&logoColor=white">
+  <img alt="Linux distributions" src="https://img.shields.io/badge/PLATFORM-GNU%2FLINUX-0F766E?style=for-the-badge&logo=linux&logoColor=white">
+  <img alt="Current binary architecture" src="https://img.shields.io/badge/RELEASE_BINARY-AMD64-64748B?style=for-the-badge">
+</p>
+
 Aqua 0.6.1 is designed for Linux distributions that provide the APT package tools and dpkg database. It is not a cross-platform package manager.
 
 ## Distribution support
 
-| Distribution | Relationship to Aqua | 0.6.1 status |
-|---|---|---|
-| **Percent Linux (default)** | Primary / default target | Intended first-party target; validation on a published Percent Linux build is pending |
-| **Debian 13 amd64** | Upstream base used in development | Development environment validated |
-| Ubuntu | Debian-derived; APT + dpkg | Expected compatible; not individually certified |
-| Linux Mint | Ubuntu- or Debian-based editions | Expected compatible when APT + dpkg are available |
-| Pop!_OS | Ubuntu-based | Expected compatible; not individually certified |
-| Kali Linux | Debian-based | Expected compatible; not individually certified |
-| Raspberry Pi OS | Debian-based | APT/dpkg compatible; build for the device architecture |
+| Distribution | Recognition | Relationship to Aqua | 0.6.1 status |
+|---|---|---|---|
+| **Percent Linux (default)** | <img alt="Percent Linux" src="https://img.shields.io/badge/PERCENT_LINUX-DEFAULT-1D4ED8?style=for-the-badge&logo=linux&logoColor=white"> | Primary / first-party target | <img alt="Validation pending" src="https://img.shields.io/badge/PRIMARY_TARGET-VALIDATION_PENDING-2563EB?style=flat-square"> |
+| **Debian 13 amd64** | <img alt="Debian" src="https://img.shields.io/badge/DEBIAN-LINUX-CE0058?style=for-the-badge&logo=debian&logoColor=white"> | Upstream base used in development | <img alt="Development environment validated" src="https://img.shields.io/badge/DEV_ENV-VALIDATED-15803D?style=flat-square"> |
+| Ubuntu | <img alt="Ubuntu" src="https://img.shields.io/badge/UBUNTU-LINUX-E95420?style=for-the-badge&logo=ubuntu&logoColor=white"> | Debian-derived; APT + dpkg | <img alt="Expected compatible" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_ALL_RELEASES_TESTED-D97706?style=flat-square"> |
+| Linux Mint | <img alt="Linux Mint" src="https://img.shields.io/badge/LINUX_MINT-UBUNTU_BASED-86BE43?style=for-the-badge&logo=linuxmint&logoColor=white"> | Ubuntu- or Debian-based editions | <img alt="Expected compatible" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-APT%20%2B%20DPKG-D97706?style=flat-square"> |
+| Pop!_OS | <img alt="Pop!_OS" src="https://img.shields.io/badge/POP_OS-LINUX-48B9C7?style=for-the-badge&logo=popos&logoColor=white"> | Ubuntu-based | <img alt="Expected compatible" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_CERTIFIED-D97706?style=flat-square"> |
+| Kali Linux | <img alt="Kali Linux" src="https://img.shields.io/badge/KALI-SECURITY_LINUX-268BEE?style=for-the-badge&logo=kalilinux&logoColor=white"> | Debian-based | <img alt="Expected compatible" src="https://img.shields.io/badge/EXPECTED_COMPATIBILITY-NOT_CERTIFIED-D97706?style=flat-square"> |
+| Raspberry Pi OS | <img alt="Raspberry Pi OS" src="https://img.shields.io/badge/RASPBERRY_PI_OS-LINUX-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white"> | Debian-based | <img alt="Build for device architecture" src="https://img.shields.io/badge/SOURCE_BUILD-DEVICE_ARCHITECTURE-64748B?style=flat-square"> |
 
 “Expected compatible” means the distribution has the package-management interfaces Aqua uses. It does **not** mean every version, derivative, repository configuration, or hardware architecture has been tested.
 
@@ -30,13 +36,21 @@ Aqua also reads standard APT source and configuration files. Run `aqua doctor` t
 
 ## Unsupported package ecosystems
 
-Aqua does not target systems whose native package managers are not APT/dpkg. This includes, among others:
+Aqua does not target systems whose native package managers are not APT/dpkg.
 
-- Fedora, RHEL, Rocky Linux, AlmaLinux, and openSUSE (RPM / zypper ecosystems)
-- Arch Linux and Manjaro (pacman)
-- Alpine Linux (apk)
-- NixOS (Nix)
-- Windows, macOS, and BSD systems
+<p>
+  <img alt="Fedora DNF not supported" src="https://img.shields.io/badge/FEDORA-DNF_NOT_SUPPORTED-3C6EB4?style=for-the-badge&logo=fedora&logoColor=white">
+  <img alt="Arch Linux pacman not supported" src="https://img.shields.io/badge/ARCH_LINUX-PACMAN_NOT_SUPPORTED-1793D1?style=for-the-badge&logo=archlinux&logoColor=white">
+  <img alt="Alpine Linux apk not supported" src="https://img.shields.io/badge/ALPINE-APK_NOT_SUPPORTED-0D597F?style=for-the-badge&logo=alpinelinux&logoColor=white">
+  <img alt="NixOS Nix not supported" src="https://img.shields.io/badge/NIXOS-NIX_NOT_SUPPORTED-5277C3?style=for-the-badge&logo=nixos&logoColor=white">
+</p>
+<p>
+  <img alt="Windows not supported" src="https://img.shields.io/badge/WINDOWS-NOT_SUPPORTED-0078D4?style=flat-square&logo=windows&logoColor=white">
+  <img alt="macOS not supported" src="https://img.shields.io/badge/MACOS-NOT_SUPPORTED-555555?style=flat-square&logo=apple&logoColor=white">
+  <img alt="BSD not supported" src="https://img.shields.io/badge/BSD-NOT_SUPPORTED-AB2B28?style=flat-square&logo=freebsd&logoColor=white">
+</p>
+
+This includes Fedora, RHEL, Rocky Linux, AlmaLinux, and openSUSE (RPM / zypper); Arch Linux and Manjaro (pacman); Alpine Linux (apk); NixOS (Nix); and Windows, macOS, and BSD systems.
 
 Do not install Aqua on these systems by replacing, bypassing, or mixing their native package managers.
 
@@ -48,7 +62,7 @@ The GitHub release publishes one Debian package:
 
 | Asset | Debian architecture |
 |---|---|
-| `aqua-pm_0.6.1_amd64.deb` | `amd64` |
+| `aqua-pm_0.6.1_amd64.deb` | <img alt="amd64" src="https://img.shields.io/badge/AMD64-x86__64-2563EB?style=flat-square"> |
 
 ### Source packaging mappings
 
