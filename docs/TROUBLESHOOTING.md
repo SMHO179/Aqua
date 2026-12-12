@@ -1,4 +1,4 @@
-# Troubleshooting
+# <img src="../assets/icons/faq.svg" width="32" alt=""> Troubleshooting
 
 Start with the exact error message. Do not work around package-manager errors by disabling signatures, allowing unauthenticated packages, or mixing package systems.
 
