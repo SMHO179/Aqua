@@ -1,4 +1,4 @@
-# Configuration
+# <img src="../assets/icons/tools.svg" width="28" alt=""> Configuration
 
 Aqua 0.6.1 keeps configuration intentionally small. It does not maintain a separate package database or take ownership of the system's APT repository configuration.
 
