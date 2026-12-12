@@ -16,7 +16,9 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/irahax/Aqua?style=flat-square&color=15803d"></a>
 </p>
 <p align="center">
-  <strong>Go</strong> · <strong>APT + dpkg</strong> · <strong>MIT License</strong>
+  <img alt="Written in Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
+  <img alt="APT and dpkg" src="https://img.shields.io/badge/APT%20%2B%20dpkg-2563eb?style=flat-square&logo=debian&logoColor=white">
+  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-15803d?style=flat-square">
 </p>
 
 <p align="center">
