@@ -1,0 +1,46 @@
+name: Inspect source archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/inspect-source-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: List source archive contents
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archive = Path("aqua-pm-0.6.1-clean-source.zip")
+          if not archive.is_file():
+              raise SystemExit(f"Archive not found: {archive}")
+
+          with ZipFile(archive) as zf:
+              entries = zf.infolist()
+              print(f"ARCHIVE_ENTRIES={len(entries)}")
+              print("=== FILE LIST ===")
+              for item in entries:
+                  if not item.is_dir():
+                      print(f"{item.filename!r} ({item.file_size} bytes)")
+              print("=== SOURCE SUMMARY ===")
+              suffixes = {}
+              for item in entries:
+                  if item.is_dir():
+                      continue
+                  suffix = Path(item.filename).suffix.lower() or "[no extension]"
+                  suffixes[suffix] = suffixes.get(suffix, 0) + 1
+              for suffix, count in sorted(suffixes.items()):
+                  print(f"{suffix}: {count}")
+          PY
