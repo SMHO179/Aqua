@@ -49,4 +49,4 @@ See [SECURITY.md](SECURITY.md) and [RELEASE.md](RELEASE.md).
 
 Aqua source code is licensed under the MIT License; see [LICENSE](LICENSE). Third-party software, if added in future versions, remains under its own license.
 
-Made with love by IrahaX for Percentlinux and other Debian based Linux / gnu's.
+Made with love by IrahaX for Percent Linux and Debian-based GNU/Linux distributions.
