@@ -42,13 +42,24 @@ Aqua works with the package manager already installed on the system. It keeps na
 
 ## <img src="assets/icons/install.svg" width="28" height="28" alt=""> Install Aqua
 
-The fastest way to try Aqua is to install the Debian package from the official GitHub release. The current 0.6.1 binary is built for **amd64 (x86-64)** and is intended for systems that use APT and dpkg.
+The fastest way to try Aqua is to install the Debian package from the official GitHub release. Aqua 0.6.1 provides amd64 (x86-64) packages for Debian 13, Debian Forky (Testing), and Debian Sid (Unstable). The Forky and Sid builds are published separately as a **pre-release** because they target rolling Debian suites.
 
 ### 1. Download the package
 
 <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-pm_0.6.1_amd64.deb"><img alt="Download Aqua 0.6.1 for amd64" src="https://img.shields.io/badge/DOWNLOAD-AQUA_0.6.1_AMD64-2563eb?style=for-the-badge&logo=debian&logoColor=white"></a>
 
-You can also open the <a href="https://github.com/irahax/Aqua/releases/tag/v0.6.1">complete release page</a> to download the source archive, checksum manifest, signature, and public key.
+You can also open the <a href="https://github.com/irahax/Aqua/releases/tag/v0.6.1">stable 0.6.1 release</a> to download the source archive, checksum manifest, signature, and public key.
+
+### Debian Forky (Testing) and Sid (Unstable)
+
+Prebuilt amd64 packages are available from the dedicated <a href="https://github.com/irahax/Aqua/releases/tag/v0.6.1-debian-rolling">Debian Rolling Builds release</a>. These builds passed the Forky/Sid CI pipeline, including Go tests, race tests, vet, package build, installation, CLI smoke tests, and package removal.
+
+| Debian suite | Package |
+|---|---|
+| Forky (Testing) | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1-debian-rolling/aqua-pm_0.6.1_forky_amd64.deb">aqua-pm_0.6.1_forky_amd64.deb</a> |
+| Sid (Unstable) | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1-debian-rolling/aqua-pm_0.6.1_sid_amd64.deb">aqua-pm_0.6.1_sid_amd64.deb</a> |
+
+Download the package matching your Debian suite, then install it with the same APT command shown below. These rolling builds are **amd64 only**. Verify downloaded files against the <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1-debian-rolling/SHA256SUMS">rolling-build SHA256SUMS</a> manifest.
 
 ### 2. Install with APT
 
@@ -96,14 +107,16 @@ Aqua 0.6.1 targets Linux distributions that provide **APT and dpkg**. Compatibil
 | Distribution | Logo | Compatibility status |
 |---|:---:|---|
 | **Percent Linux (default)** | <img src="assets/percent-linux.webp" width="28" alt="Percent Linux"> | Primary target; final distribution validation pending |
-| **Debian 13** | <img src="https://cdn.simpleicons.org/debian/CE0058" width="28" alt="Debian"> | Development environment validated on amd64 |
+| **Debian 13 (Trixie)** | <img src="https://cdn.simpleicons.org/debian/CE0058" width="28" alt="Debian"> | Validated on amd64 |
+| **Debian Forky (Testing)** | <img src="https://cdn.simpleicons.org/debian/CE0058" width="28" alt="Debian"> | CI build, install, CLI smoke tests, and removal passed on amd64 |
+| **Debian Sid (Unstable)** | <img src="https://cdn.simpleicons.org/debian/CE0058" width="28" alt="Debian"> | CI build, install, CLI smoke tests, and removal passed on amd64 |
 | Ubuntu | <img src="https://cdn.simpleicons.org/ubuntu/E95420" width="28" alt="Ubuntu"> | Expected compatible; not every release tested |
 | Linux Mint | <img src="https://cdn.simpleicons.org/linuxmint/86BE43" width="28" alt="Linux Mint"> | Expected compatible when APT and dpkg are available |
 | Pop!_OS | <img src="https://cdn.simpleicons.org/popos/48B9C7" width="28" alt="Pop!_OS"> | Expected compatible; not individually certified |
 | Kali Linux | <img src="https://cdn.simpleicons.org/kalilinux/268BEE" width="28" alt="Kali Linux"> | Expected compatible; not individually certified |
 | Raspberry Pi OS | <img src="https://cdn.simpleicons.org/raspberrypi/C51A4A" width="28" alt="Raspberry Pi"> | APT/dpkg family; build for the device architecture |
 
-**Read the status carefully:** “expected compatible” means Aqua uses the same package-management interfaces. It does not mean every distribution version or device has been tested. The only development environment specifically validated for this release is Debian 13 amd64.
+**Read the status carefully:** Forky and Sid were tested in amd64 Debian suite containers through the repository's rolling CI workflow. This validates the tested package build and CLI lifecycle; it is not a claim of testing every hardware configuration or every future snapshot. Ubuntu, Mint, Pop!_OS, Kali, and Raspberry Pi OS remain expected-compatible rather than individually certified.
 
 ### Systems that use a different package manager
 
@@ -150,7 +163,7 @@ If your system is not amd64, follow the <a href="docs/BUILDING.md">Build from So
 | **Package ecosystem** | APT and dpkg |
 | **Implementation** | Go |
 | **Current release** | 0.6.1 |
-| **Published binary** | Debian package for amd64 |
+| **Published binaries** | Debian 13, Forky, and Sid packages for amd64 |
 
 ## <img src="assets/icons/package.svg" width="28" height="28" alt=""> What Aqua can do
 
@@ -360,11 +373,16 @@ Aqua provides the interface and selected diagnostics. APT remains responsible fo
 
 ## <img src="assets/icons/download.svg" width="28" height="28" alt=""> Release downloads
 
-**Current release: <a href="https://github.com/irahax/Aqua/releases/tag/v0.6.1">Aqua 0.6.1</a>**
+**Stable release: <a href="https://github.com/irahax/Aqua/releases/tag/v0.6.1">Aqua 0.6.1</a>**
+
+**Debian rolling builds (pre-release): <a href="https://github.com/irahax/Aqua/releases/tag/v0.6.1-debian-rolling">Aqua 0.6.1 — Debian Rolling Builds</a>**
 
 | File | Description |
 |---|---|
-| <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-pm_0.6.1_amd64.deb">Debian package</a> | Published amd64 binary |
+| <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-pm_0.6.1_amd64.deb">Debian 13 package</a> | Published amd64 binary |
+| <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1-debian-rolling/aqua-pm_0.6.1_forky_amd64.deb">Debian Forky package</a> | Testing, amd64 |
+| <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1-debian-rolling/aqua-pm_0.6.1_sid_amd64.deb">Debian Sid package</a> | Unstable, amd64 |
+| <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1-debian-rolling/SHA256SUMS">Rolling SHA256SUMS</a> | Checksums for Forky and Sid packages |
 | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/aqua-pm-0.6.1-clean-source.zip">Clean source</a> | Source archive |
 | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS">SHA256SUMS</a> | Checksum manifest |
 | <a href="https://github.com/irahax/Aqua/releases/download/v0.6.1/SHA256SUMS-1.asc">SHA256SUMS-1.asc</a> | Detached OpenPGP signature |
