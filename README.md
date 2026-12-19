@@ -18,6 +18,8 @@
 <p align="center">
   <img alt="Written in Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
   <img alt="APT and dpkg" src="https://img.shields.io/badge/APT%20%2B%20dpkg-2563eb?style=flat-square&logo=debian&logoColor=white">
+  <img alt="Primary language" src="https://img.shields.io/github/languages/top/irahax/Aqua?style=flat-square">
+  <img alt="Languages" src="https://img.shields.io/github/languages/count/irahax/Aqua?style=flat-square">
 </p>
 
 <p align="center">
@@ -27,6 +29,7 @@
   <a href="#command-center">Commands</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="docs/README.md">Wiki</a> ·
+  <a href="#source-code">Source</a> ·
   <a href="#security-and-trust">Security</a>
 </p>
 
@@ -334,13 +337,18 @@ Aqua keeps its personal preference file separate from system package configurati
 
 Aqua reads APT source files but does not edit them. Read <a href="docs/CONFIGURATION.md">Configuration</a> for exact behavior and reset instructions.
 
-## <img src="assets/icons/build.svg" width="28" height="28" alt=""> Build and test
+## <img src="assets/icons/build.svg" width="28" height="28" alt=""> Source code
 
-The Aqua 0.6.1 Go source and Debian packaging scripts are included in the **clean-source ZIP** attached to the release. The current `main` branch contains the documentation, branding assets, and release metadata; it does not yet contain the Go source tree. Download and extract the source archive before running these commands.
+The clean Aqua 0.6.1 source archive is unpacked in [source/0.6.1/](source/0.6.1/). The directory contains the Go implementation and tests, module metadata, Debian packaging files, shell completions, and the manual page. The original ZIP remains available as a release artifact.
+
+Aqua's primary implementation language is **Go**. Supporting files use POSIX shell, Makefile syntax, Markdown, and Debian packaging metadata. GitHub's language breakdown is calculated from the tracked source files.
+
+## Build and test
+
+The source tree is already part of this repository. Open a terminal in the source directory:
 
 ~~~sh
-unzip aqua-pm-0.6.1-clean-source.zip
-cd aqua-pm-0.6.1
+cd source/0.6.1
 
 sudo apt install golang-go build-essential dpkg-dev
 
@@ -351,7 +359,7 @@ go vet ./...
 ./package-deb.sh
 ~~~
 
-The package script runs tests and vet before compiling and staging a Debian package for the build host's dpkg architecture. Read <a href="docs/BUILDING.md">Build from Source</a> before attempting another architecture.
+The package script runs tests and vet before compiling and staging a Debian package for the build host's dpkg architecture. Read <a href="../../docs/BUILDING.md">Build from Source</a> before attempting another architecture.
 
 ## <img src="assets/icons/info.svg" width="28" height="28" alt=""> How Aqua works
 
