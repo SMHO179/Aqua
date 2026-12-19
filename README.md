@@ -359,7 +359,7 @@ go vet ./...
 ./package-deb.sh
 ~~~
 
-The package script runs tests and vet before compiling and staging a Debian package for the build host's dpkg architecture. Read <a href="../../docs/BUILDING.md">Build from Source</a> before attempting another architecture.
+The package script runs tests and vet before compiling and staging a Debian package for the build host's dpkg architecture. Read <a href="docs/BUILDING.md">Build from Source</a> before attempting another architecture.
 
 ## <img src="assets/icons/info.svg" width="28" height="28" alt=""> How Aqua works
 
