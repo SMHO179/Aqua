@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/munchy.webp" alt="Munchy, the Aqua mascot" width="180">
+  <img src="assets/munchy-nix.webp" alt="Munchy holding the official Nix snowflake logo with both paws" width="280">
 </p>
 
 <h1 align="center">Aqua for NixOS</h1>
