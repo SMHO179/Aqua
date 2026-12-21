@@ -26,6 +26,7 @@
   <a href="#what-is-aqua">Overview</a> ·
   <a href="#install-aqua">Install</a> ·
   <a href="#supported-systems">Platforms</a> ·
+  <a href="nixos/README.md">NixOS edition</a> ·
   <a href="#command-center">Commands</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="docs/README.md">Wiki</a> ·
@@ -42,6 +43,8 @@
 Aqua works with the package manager already installed on the system. It keeps native Debian packages, APT repositories, dependency resolution, repository authentication, and the dpkg database. It does **not** create a second package database or replace APT.
 
 > **The principle:** make everyday package management easier to understand without hiding the native tools or the changes they are about to make.
+
+For **NixOS**, this repository now includes a separate, Nix-powered edition with the same Aqua command style and themes. It lives in [`nixos/`](nixos/README.md) and is versioned independently from the APT edition; it does not change or replace Aqua 0.6.1 for Debian.
 
 ## <img src="assets/icons/install.svg" width="28" height="28" alt=""> Install Aqua
 
@@ -130,13 +133,26 @@ Aqua is not a universal package manager. It does not currently support these pac
 | Fedora / RHEL family | <img src="https://cdn.simpleicons.org/fedora/3C6EB4" width="26" alt="Fedora"> | DNF / RPM | Not supported |
 | Arch Linux / Manjaro | <img src="https://cdn.simpleicons.org/archlinux/1793D1" width="26" alt="Arch Linux"> | pacman | Not supported |
 | Alpine Linux | <img src="https://cdn.simpleicons.org/alpinelinux/0D597F" width="26" alt="Alpine Linux"> | apk | Not supported |
-| NixOS | <img src="https://cdn.simpleicons.org/nixos/5277C3" width="26" alt="NixOS"> | Nix | Not supported |
+| NixOS | <img src="https://cdn.simpleicons.org/nixos/5277C3" width="26" alt="NixOS"> | Nix | Separate edition: [Aqua for NixOS 0.1.0](nixos/README.md) |
 | openSUSE | <img src="https://cdn.simpleicons.org/opensuse/73BA25" width="26" alt="openSUSE"> | Zypper / RPM | Not supported |
 | Windows | <img src="assets/icons/windows.svg" width="26" alt="Windows"> | Windows package tools | Not supported |
 | macOS | <img src="https://cdn.simpleicons.org/apple/777777" width="26" alt="Apple"> | Homebrew / other tools | Not supported |
 | FreeBSD | <img src="https://cdn.simpleicons.org/freebsd/AB2B28" width="26" alt="FreeBSD"> | pkg | Not supported |
 
-Do not install Aqua on these systems by mixing it with or replacing their native package managers.
+The table above describes **Aqua 0.6.1**, the APT edition. Do not install that Debian package on systems with a different package manager. NixOS has its own separate edition described below.
+
+### NixOS: Aqua edition
+
+Aqua for NixOS brings familiar commands such as `sudo aqua install htop`, `aqua search firefox`, `aqua list`, and `sudo aqua remove htop` to NixOS. It uses Nix profiles and NixOS-native tools rather than APT or dpkg. Its source, one-command installation, command reference, and current limitations are documented in [`nixos/README.md`](nixos/README.md).
+
+Install command:
+
+~~~sh
+sudo nix --extra-experimental-features "nix-command flakes" run \\
+  'github:irahax/Aqua?dir=nixos#default' -- self-install
+~~~
+
+The NixOS edition is currently an initial 0.1.0 implementation. Its Go tests pass, and its installer detects legacy versus modern profile manifests, but it still needs validation on real NixOS hosts and across different NixOS configurations.
 
 ### CPU architectures
 
@@ -339,7 +355,7 @@ Aqua reads APT source files but does not edit them. Read <a href="docs/CONFIGURA
 
 ## <img src="assets/icons/build.svg" width="28" height="28" alt=""> Source code
 
-The clean Aqua 0.6.1 source archive is unpacked in [source/0.6.1/](source/0.6.1/). The directory contains the Go implementation and tests, module metadata, Debian packaging files, shell completions, and the manual page. The original ZIP remains available as a release artifact.
+The clean Aqua 0.6.1 Debian source archive is unpacked in [source/0.6.1/](source/0.6.1/). The separate NixOS implementation, Nix flake, tests, and setup guide live in [nixos/](nixos/README.md). The original Debian ZIP remains available as a release artifact.
 
 Aqua's primary implementation language is **Go**. Supporting files use POSIX shell, Makefile syntax, Markdown, and Debian packaging metadata. GitHub's language breakdown is calculated from the tracked source files.
 

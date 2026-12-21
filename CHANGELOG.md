@@ -1,5 +1,17 @@
 # Changelog
 
+## Aqua for NixOS 0.1.0 (initial edition)
+
+- Added a standalone NixOS edition under `nixos/`, separate from the Debian/APT implementation.
+- Added a Nix flake package for x86_64-linux, aarch64-linux, and armv7l-linux.
+- Added familiar Aqua package commands backed by Nix profiles: install, remove, reinstall, search, info, list, update, upgrade, rollback, and history.
+- Added NixOS utilities for system generations, `nixos-rebuild`, temporary shells, one-shot app execution, builds, store optimisation, and garbage collection.
+- Added the Aqua theme names and terminal styling for the NixOS CLI, plus diagnostics and shell completions.
+- Added an independent NixOS installation and usage guide.
+- Added Go tests for installable parsing, argument validation, and theme availability.
+
+## Debian edition 0.6.1
+
 ## 0.6.1
 
 - Removed non-English interface text and standardized all user-facing output in English.
