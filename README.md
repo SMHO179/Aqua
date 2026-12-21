@@ -133,7 +133,7 @@ Aqua is not a universal package manager. It does not currently support these pac
 | Fedora / RHEL family | <img src="https://cdn.simpleicons.org/fedora/3C6EB4" width="26" alt="Fedora"> | DNF / RPM | Not supported |
 | Arch Linux / Manjaro | <img src="https://cdn.simpleicons.org/archlinux/1793D1" width="26" alt="Arch Linux"> | pacman | Not supported |
 | Alpine Linux | <img src="https://cdn.simpleicons.org/alpinelinux/0D597F" width="26" alt="Alpine Linux"> | apk | Not supported |
-| NixOS | <img src="https://cdn.simpleicons.org/nixos/5277C3" width="26" alt="NixOS"> | Nix | Separate edition: [Aqua for NixOS 0.1.0](nixos/README.md) |
+| NixOS | <img src="https://cdn.simpleicons.org/nixos/5277C3" width="26" alt="NixOS"> | Nix | Separate edition: [Aqua for NixOS 0.1.1](nixos/README.md) |
 | openSUSE | <img src="https://cdn.simpleicons.org/opensuse/73BA25" width="26" alt="openSUSE"> | Zypper / RPM | Not supported |
 | Windows | <img src="assets/icons/windows.svg" width="26" alt="Windows"> | Windows package tools | Not supported |
 | macOS | <img src="https://cdn.simpleicons.org/apple/777777" width="26" alt="Apple"> | Homebrew / other tools | Not supported |
@@ -143,7 +143,7 @@ The table above describes **Aqua 0.6.1**, the APT edition. Do not install that D
 
 ### NixOS: Aqua edition
 
-Aqua for NixOS brings familiar commands such as `sudo aqua install htop`, `aqua search firefox`, `aqua list`, and `sudo aqua remove htop` to NixOS. It uses Nix profiles and NixOS-native tools rather than APT or dpkg. Its source, one-command installation, command reference, and current limitations are documented in [`nixos/README.md`](nixos/README.md).
+Aqua for NixOS brings familiar commands such as `sudo aqua install htop`, `aqua search firefox`, `aqua list`, and `sudo aqua remove htop` to NixOS. It uses Nix profiles and NixOS-native tools rather than APT or dpkg. It also exports a NixOS module for declarative installation of Aqua itself. Its source, one-command installation, command reference, and current limitations are documented in [`nixos/README.md`](nixos/README.md).
 
 Install command:
 
@@ -152,7 +152,7 @@ sudo nix --extra-experimental-features "nix-command flakes" run \
   'github:irahax/Aqua?dir=nixos#default' -- self-install
 ~~~
 
-The NixOS edition is currently an initial 0.1.0 implementation. Its Go tests pass, and its installer detects legacy versus modern profile manifests, but it still needs validation on real NixOS hosts and across different NixOS configurations.
+The NixOS edition is now at 0.1.1. It includes a NixOS module, profile and store utilities, legacy/modern profile handling, and an independent CI workflow for Go checks, flake validation, package builds, and CLI smoke tests. Real profile operations should still be tested on the target NixOS host.
 
 ### CPU architectures
 

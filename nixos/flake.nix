@@ -7,13 +7,14 @@
     let
       systems = [ "x86_64-linux" "aarch64-linux" "armv7l-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
+      aquaModule = import ./module.nix { inherit self; };
     in {
       packages = forAllSystems (system:
         let
           pkgs = import nixpkgs { inherit system; };
           aqua = pkgs.stdenv.mkDerivation {
             pname = "aqua-nixos";
-            version = "0.1.0";
+            version = "0.1.1";
             src = self;
             nativeBuildInputs = [ pkgs.go ];
             doCheck = true;
@@ -27,7 +28,7 @@
             buildPhase = ''
               runHook preBuild
               export GOCACHE="$TMPDIR/go-cache"
-              go build -trimpath -ldflags "-s -w -X main.version=0.1.0" -o aqua .
+              go build -trimpath -ldflags "-s -w -X main.version=0.1.1" -o aqua .
               runHook postBuild
             '';
             installPhase = ''
@@ -54,5 +55,10 @@
           program = "${self.packages.${system}.default}/bin/aqua";
         };
       });
+
+      nixosModules = {
+        default = aquaModule;
+        aqua = aquaModule;
+      };
     };
 }

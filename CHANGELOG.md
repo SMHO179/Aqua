@@ -1,5 +1,16 @@
 # Changelog
 
+## Aqua for NixOS 0.1.1
+
+- Reworked the NixOS README with a new project header, install guide, profile-scope explanation, command reference, NixOS module example, cleanup guidance, and troubleshooting notes.
+- Fixed root profile selection for current Nix installations while retaining fallback support for the legacy root profile path.
+- Honoured XDG state-directory profile locations for user installs.
+- Added a NixOS module that exposes `programs.aqua.enable` and installs Aqua through `environment.systemPackages`.
+- Added package store-path and closure-size commands, profile closure diffs, and age-based profile-history pruning.
+- Added bare-name support for `aqua run`, garbage-collection previews, store-optimisation confirmation, and upgrade previews where supported by the installed Nix version.
+- Added root-profile and XDG path tests and expanded shell completion entries.
+- Expanded NixOS CI coverage with Go race tests and static analysis.
+
 ## Aqua for NixOS 0.1.0 (initial edition)
 
 - Added a standalone NixOS edition under `nixos/`, separate from the Debian/APT implementation.
@@ -12,7 +23,7 @@
 
 ## Debian edition 0.6.1
 
-## 0.6.1
+### 0.6.1
 
 - Removed non-English interface text and standardized all user-facing output in English.
 - Updated product attribution for Percent Linux and IrahaX.

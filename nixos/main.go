@@ -15,7 +15,7 @@ import (
  "time"
 )
 
-var version = "0.1.0"
+var version = "0.1.1"
 type theme struct { Name, Accent, Soft string }
 type prefs struct { Theme string }
 
@@ -50,14 +50,16 @@ func run(args []string) int {
  case "rollback": return rollback()
  case "history": return history(rest)
  case "generations": return generations()
- case "clean","gc","autoremove": return garbageCollect()
- case "optimise","optimize": return nix("store","optimise")
- case "run": return nix(append([]string{"run"},rest...)...)
+ case "clean","gc": return garbageCollect(rest)
+ case "path": return showPath(rest)
+ case "size": return showSize(rest)
+ case "optimise","optimize": return optimiseStore()
+ case "run": return nixRun(rest)
  case "shell": return nixShell(rest)
  case "build": if len(rest)!=1 { return usage("aqua build <flake-ref>") }; return nix("build",rest[0])
  case "system": return systemCommand(rest)
  case "theme": return themeCommand(rest)
- case "profile": fmt.Printf("Aqua profile: %s\nScope: %s\n",profilePath(),scope())
+ case "profile": return profileCommand(rest)
  case "completion": return completion(rest)
  default: fmt.Fprintf(os.Stderr,"Unknown command: %s\nRun 'aqua help' for commands.\n",cmd); return 2
  }
@@ -81,13 +83,18 @@ func help() {
  fmt.Println("  list                   List installed profile packages")
  fmt.Println("  update | upgrade       Refresh metadata | upgrade packages")
  fmt.Println("  rollback | history     Roll back or inspect profile generations")
+ fmt.Println("  profile diff           Compare profile generation closures")
+ fmt.Println("  profile prune [Nd]     Remove old profile history (default: 30d)")
  fmt.Println("  generations            List NixOS system generations")
  fmt.Println()
  fmt.Printf("%sNix tools%s\n",color("accent"),reset())
  fmt.Println("  run <flake-ref>        Run without installing")
  fmt.Println("  shell <pkg...>         Open a temporary package shell")
  fmt.Println("  build <flake-ref>      Build a flake output")
- fmt.Println("  clean | optimise       Garbage collect | optimise the store")
+ fmt.Println("  path <pkg>             Resolve a package to its Nix store path")
+ fmt.Println("  size <pkg>             Show the package closure size")
+ fmt.Println("  clean [--dry-run]      Preview or collect unreachable store paths")
+ fmt.Println("  optimise               Optimise duplicate Nix store paths")
  fmt.Println("  system switch|boot|test|dry-build|rollback")
  fmt.Println()
  fmt.Printf("%sAqua%s\n",color("accent"),reset())
@@ -102,13 +109,33 @@ func help() {
 
 func profilePath() string {
  if p:=strings.TrimSpace(os.Getenv("AQUA_PROFILE")); p!="" { return p }
- if os.Geteuid()==0 { return "/nix/var/nix/profiles/default" }
- home,err:=os.UserHomeDir(); if err!=nil { return "/var/empty/.nix-profile" }
+ if os.Geteuid()==0 {
+  state:=strings.TrimSpace(os.Getenv("NIX_STATE_DIR"))
+  if state=="" { state="/nix/var/nix" }
+  return rootProfilePath(state)
+ }
+ home,err:=os.UserHomeDir()
+ if err!=nil { return "/var/empty/.nix-profile" }
+ if state:=strings.TrimSpace(os.Getenv("XDG_STATE_HOME")); state!="" {
+  return profilePathForUser(state)
+ }
  return filepath.Join(home,".nix-profile")
+}
+
+func profilePathForUser(stateHome string) string {
+ return filepath.Join(stateHome,"nix","profiles","profile")
+}
+
+func rootProfilePath(stateDir string) string {
+ modern:=filepath.Join(stateDir,"profiles","per-user","root","profile")
+ legacy:=filepath.Join(stateDir,"profiles","default")
+ if _,err:=os.Lstat(modern); err==nil { return modern }
+ if _,err:=os.Lstat(legacy); err==nil { return legacy }
+ return modern
 }
 func scope() string {
  if os.Getenv("AQUA_PROFILE")!="" { return "custom profile" }
- if os.Geteuid()==0 { return "system/root profile" }
+ if os.Geteuid()==0 { return "root profile" }
  return "current user"
 }
 func legacyProfile() bool {
@@ -214,15 +241,25 @@ func remove(args []string) int {
 }
 func reinstall(args []string) int {
  if err:=validate(args); err!=nil { fmt.Fprintln(os.Stderr,err); return 2 }
+ refs:=make([]string,len(args))
+ for i,p:=range args {
+  refs[i]=installable(p)
+  if c:=nix("build","--dry-run","--no-link",refs[i]); c!=0 { return c }
+ }
  if !confirm("Reinstall these packages in the active Aqua profile") { return 1 }
- for _,p:=range args {
+ paths:=make([]string,len(refs))
+ for i,ref:=range refs {
+  p,err:=buildPath(ref)
+  if err!=nil { fmt.Fprintln(os.Stderr,err); return 1 }
+  paths[i]=p
+ }
+ for i,name:=range args {
   if legacyProfile() {
-   if c:=command("nix-env","--uninstall","--profile",profilePath(),p); c!=0 { return c }
-   path,err:=buildPath(installable(p)); if err!=nil { fmt.Fprintln(os.Stderr,err); return 1 }
-   if c:=command("nix-env","--install","--profile",profilePath(),path); c!=0 { return c }
+   if c:=command("nix-env","--uninstall","--profile",profilePath(),name); c!=0 { return c }
+   if c:=command("nix-env","--install","--profile",profilePath(),paths[i]); c!=0 { return c }
   } else {
-   if c:=profile("remove",p); c!=0 { return c }
-   if c:=profile("install",installable(p)); c!=0 { return c }
+   if c:=profile("remove",name); c!=0 { return c }
+   if c:=profile("install",refs[i]); c!=0 { return c }
   }
  }
  return 0
@@ -231,25 +268,54 @@ func listPackages(args []string) int {
  if legacyProfile() { return command("nix-env",append([]string{"--query","--installed","--profile",profilePath()},args...)...) }
  return profile("list",args...)
 }
-func search(args []string) int { if len(args)==0 { return usage("aqua search <query>") }; return nix(append([]string{"search","nixpkgs"},args...)...) }
+func search(args []string) int {
+ if len(args)==0 { return usage("aqua search <query>") }
+ query:=strings.TrimSpace(strings.Join(args," "))
+ if query=="" || strings.ContainsAny(query,"\r\n") || strings.HasPrefix(query,"-") {
+  fmt.Fprintln(os.Stderr,"invalid search query")
+  return 2
+ }
+ return nix("search","nixpkgs",query)
+}
 func info(args []string) int {
  if len(args)!=1 { return usage("aqua info <package>") }
  if err:=validate(args); err!=nil { fmt.Fprintln(os.Stderr,err); return 2 }
- return nix("search","nixpkgs","^"+regexp.QuoteMeta(args[0])+"$")
+ name:=args[0]
+ if i:=strings.LastIndex(name,"#"); i>=0 { name=name[i+1:] }
+ if name=="" { return usage("aqua info <package>") }
+ return nix("search","nixpkgs",regexp.QuoteMeta(name))
 }
 func update() int {
  fmt.Printf("%sRefreshing Nix package metadata...%s\n",color("accent"),reset())
  if legacyProfile()&&hasChannel() { return command("nix-channel","--update") }
  return nix("flake","metadata","nixpkgs","--refresh")
 }
+func supportsProfileUpgradeDryRun() bool {
+ out,err:=exec.Command("nix","--version").Output()
+ if err!=nil { return false }
+ var major,minor int
+ if _,err:=fmt.Sscanf(strings.TrimSpace(string(out)),"nix (Nix) %d.%d",&major,&minor); err!=nil { return false }
+ return major>2 || (major==2 && minor>=36)
+}
+
 func upgrade(args []string) int {
- if len(args)==0||(len(args)==1&&args[0]=="--all") {
-  if legacyProfile() { return command("nix-env","--upgrade","--profile",profilePath(),"*") }
-  return profile("upgrade","--all")
+ selected:=append([]string(nil),args...)
+ if len(selected)==0 { selected=[]string{"--all"} }
+ if legacyProfile() {
+  dry:=append([]string{"--upgrade","--dry-run","--profile",profilePath()},selected...)
+  if c:=command("nix-env",dry...); c!=0 { return c }
+ } else if supportsProfileUpgradeDryRun() {
+  dry:=append([]string{"--dry-run"},selected...)
+  if c:=profile("upgrade",dry...); c!=0 { return c }
+ } else {
+  fmt.Println("This Nix version does not support a profile-upgrade preview; review the target profile before continuing.")
  }
- if err:=validate(args); err!=nil { fmt.Fprintln(os.Stderr,err); return 2 }
- if legacyProfile() { return command("nix-env",append([]string{"--upgrade","--profile",profilePath()},args...)...) }
- return profile("upgrade",args...)
+ if !confirm("Apply these profile upgrades") { return 1 }
+ if legacyProfile() {
+  real:=append([]string{"--upgrade","--profile",profilePath()},selected...)
+  return command("nix-env",real...)
+ }
+ return profile("upgrade",selected...)
 }
 func rollback() int {
  if !confirm("Roll back the active Aqua profile generation") { return 1 }
@@ -261,10 +327,79 @@ func history(args []string) int {
  return profile("history",args...)
 }
 func generations() int { return command("nix-env","--list-generations","--profile","/nix/var/nix/profiles/system") }
-func garbageCollect() int {
+func garbageCollect(args []string) int {
+ if len(args)>1 || (len(args)==1 && args[0]!="--dry-run") {
+  return usage("aqua clean [--dry-run]")
+ }
  fmt.Println("Nix removes store paths that are no longer reachable; old system generations are kept.")
+ if c:=nix("store","gc","--dry-run"); c!=0 { return c }
+ if len(args)==1 { return 0 }
  if !confirm("Run Nix store garbage collection") { return 1 }
  return nix("store","gc")
+}
+
+func optimiseStore() int {
+ if !confirm("Optimise the Nix store by hard-linking identical files") { return 1 }
+ return nix("store","optimise")
+}
+
+func showPath(args []string) int {
+ if err:=validate(args); err!=nil { fmt.Fprintln(os.Stderr,err); return 2 }
+ for _,name:=range args {
+  p,err:=buildPath(installable(name))
+  if err!=nil { fmt.Fprintln(os.Stderr,err); return 1 }
+  fmt.Println(p)
+ }
+ return 0
+}
+
+func showSize(args []string) int {
+ if err:=validate(args); err!=nil { fmt.Fprintln(os.Stderr,err); return 2 }
+ for _,name:=range args {
+  p,err:=buildPath(installable(name))
+  if err!=nil { fmt.Fprintln(os.Stderr,err); return 1 }
+  if c:=nix("path-info","--closure-size","--human-readable",p); c!=0 { return c }
+ }
+ return 0
+}
+
+func nixRun(args []string) int {
+ if len(args)==0 { return usage("aqua run <package-or-flake-ref> [-- app-args...]") }
+ target:=installable(args[0])
+ rest:=append([]string(nil),args[1:]...)
+ return nix(append([]string{"run",target},rest...)...)
+}
+
+func profileCommand(args []string) int {
+ if len(args)==0 {
+  fmt.Printf("Aqua profile: %s\nScope: %s\n",profilePath(),scope())
+  return 0
+ }
+ switch args[0] {
+ case "diff":
+  return nix("profile","diff-closures","--profile",profilePath())
+ case "history":
+  return history(args[1:])
+ case "prune","wipe-history":
+  age:="30d"
+  if len(args)>2 { return usage("aqua profile prune [Nd]") }
+  if len(args)==2 {
+   if !regexp.MustCompile("^[1-9][0-9]{0,3}d$").MatchString(args[1]) {
+    return usage("aqua profile prune [Nd]")
+   }
+   age=args[1]
+  }
+  if legacyProfile() {
+   if c:=command("nix-env","--delete-generations","--dry-run",age,"--profile",profilePath()); c!=0 { return c }
+   if !confirm("Delete old profile generations older than "+age) { return 1 }
+   return command("nix-env","--delete-generations",age,"--profile",profilePath())
+  }
+  if c:=profile("wipe-history","--dry-run","--older-than",age); c!=0 { return c }
+  if !confirm("Delete old profile generations older than "+age) { return 1 }
+  return profile("wipe-history","--older-than",age)
+ default:
+  return usage("aqua profile [diff|history|prune [Nd]]")
+ }
 }
 func nixShell(args []string) int {
  if err:=validate(args); err!=nil { fmt.Fprintln(os.Stderr,err); return 2 }
@@ -337,7 +472,7 @@ func reset() string {
 }
 func completion(args []string) int {
  if len(args)!=1 { return usage("aqua completion bash|zsh|fish") }
- cmds:="install remove reinstall search info list update upgrade rollback history generations clean gc optimise run shell build system theme doctor profile version help"
+ cmds:="install remove reinstall search info list update upgrade rollback history generations clean gc optimise path size run shell build system theme doctor profile version completion help"
  switch args[0] {
  case "bash": fmt.Printf("complete -W '%s' aqua\n",cmds)
  case "zsh": fmt.Printf("#compdef aqua\n_arguments '1:command:(%s)'\n",cmds)
