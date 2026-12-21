@@ -2,6 +2,8 @@
   <img src="assets/munchy-nix.webp" alt="Munchy holding the official Nix snowflake logo with both paws" width="280">
 </p>
 
+<p align="center"><sub>Nix snowflake artwork by Simon Frankau and Tim Cuthbertson · <a href="https://github.com/NixOS/nixos-artwork/blob/master/logo/nix-snowflake-colours.svg">NixOS artwork source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted for this Munchy illustration.</sub></p>
+
 <h1 align="center">Aqua for NixOS</h1>
 
 <p align="center">
