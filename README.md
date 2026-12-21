@@ -148,7 +148,7 @@ Aqua for NixOS brings familiar commands such as `sudo aqua install htop`, `aqua 
 Install command:
 
 ~~~sh
-sudo nix --extra-experimental-features "nix-command flakes" run \\
+sudo nix --extra-experimental-features "nix-command flakes" run \
   'github:irahax/Aqua?dir=nixos#default' -- self-install
 ~~~
 

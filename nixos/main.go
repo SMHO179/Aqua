@@ -181,12 +181,19 @@ func install(args []string) int {
   for _,a:=range args { if strings.ContainsAny(a,"#:/") { legacyAttr=false; break }; attrs=append(attrs,"nixos."+a) }
  }
  if legacyAttr {
-  if c:=command("nix-env",append([]string{"--install","--dry-run","--attr","--profile",profilePath()},attrs...)...); c!=0 { return c }
+  for _, attr := range attrs {
+   if c:=command("nix-env","--install","--dry-run","--profile",profilePath(),"--attr",attr); c!=0 { return c }
+  }
  } else {
   for _,r:=range refs { if c:=nix("build","--dry-run","--no-link",r); c!=0 { return c } }
  }
  if !confirm("Continue with package installation") { return 1 }
- if legacyAttr { return command("nix-env",append([]string{"--install","--attr","--profile",profilePath()},attrs...)...) }
+ if legacyAttr {
+  for _, attr := range attrs {
+   if c:=command("nix-env","--install","--profile",profilePath(),"--attr",attr); c!=0 { return c }
+  }
+  return 0
+ }
  if legacyProfile() {
   paths:=make([]string,0,len(refs))
   for _,r:=range refs { p,err:=buildPath(r); if err!=nil { fmt.Fprintln(os.Stderr,err); return 1 }; paths=append(paths,p) }
@@ -270,7 +277,10 @@ func systemCommand(args []string) int {
  if os.Geteuid()!=0 { fmt.Fprintln(os.Stderr,"Run system actions with sudo."); return 1 }
  valid:=map[string]bool{"switch":true,"boot":true,"test":true,"dry-build":true,"rollback":true}
  if !valid[args[0]] { fmt.Fprintln(os.Stderr,"unsupported system action"); return 2 }
- if args[0]=="switch"||args[0]=="boot"||args[0]=="rollback" { if !confirm("Run nixos-rebuild "+args[0]) { return 1 } }
+ if args[0]=="switch"||args[0]=="boot"||args[0]=="test"||args[0]=="rollback" {
+  if !confirm("Run NixOS system action "+args[0]) { return 1 }
+ }
+ if args[0]=="rollback" { return command("nixos-rebuild","switch","--rollback") }
  return command("nixos-rebuild",args...)
 }
 func doctor() int {
