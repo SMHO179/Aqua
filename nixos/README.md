@@ -348,3 +348,50 @@ If Aqua was installed through `programs.aqua.enable = true;`, remove the module 
   <strong>Part of Aqua Package Manager, by IrahaX.</strong><br>
   Same Aqua. Different backend.
 </p>
+
+
+## Troubleshooting
+
+### 1. Command not found
+
+If the `aqua` command is not available after installation, verify that the package is installed and that its binary directory is included in your `PATH`.
+
+```bash
+command -v aqua
+```
+
+### 2. Check the installed version
+
+To verify which version is currently available:
+
+```bash
+aqua --version
+```
+
+### 3. Check command availability
+
+Display the available Aqua commands and their usage:
+
+```bash
+aqua --help
+```
+
+### 4. NixOS configuration changes
+
+If Aqua is managed through a NixOS configuration, rebuild the system after changing the relevant configuration:
+
+```bash
+sudo nixos-rebuild switch
+```
+
+### 5. Reporting a problem
+
+If the issue persists, open a GitHub issue and include:
+
+- Aqua version
+- NixOS version
+- Installation method
+- Exact command executed
+- Complete error message
+- Relevant configuration details (without secrets)
+- 
