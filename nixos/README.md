@@ -381,7 +381,7 @@ aqua help
 If Aqua is managed through a NixOS configuration, rebuild the system after changing the relevant configuration:
 
 ```bash
-sudo nixos-rebuild switch
+sudo nixos-rebuild switch --flake /etc/nixos#your-hostname
 ```
 
 ### 5. Reporting a problem
