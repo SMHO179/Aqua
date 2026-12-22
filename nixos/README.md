@@ -365,7 +365,7 @@ command -v aqua
 To verify which version is currently available:
 
 ```bash
-aqua --version
+aqua version
 ```
 
 ### 3. Check command availability
@@ -373,7 +373,7 @@ aqua --version
 Display the available Aqua commands and their usage:
 
 ```bash
-aqua --help
+aqua help
 ```
 
 ### 4. NixOS configuration changes
