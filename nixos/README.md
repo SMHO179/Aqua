@@ -394,4 +394,3 @@ If the issue persists, open a GitHub issue and include:
 - Exact command executed
 - Complete error message
 - Relevant configuration details (without secrets)
-- 
